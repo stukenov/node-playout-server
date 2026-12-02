@@ -8,6 +8,10 @@ updates:
       all-updates:
         patterns:
           - "*"
+    ignore:
+      # ts-jest 29 peers on typescript "<7". Remove once it supports TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
